@@ -9,13 +9,7 @@ window.addEventListener('scroll', () => {
 const h = document.documentElement;
 const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
 progressBar.style.width = scrolled + '%';
-
 document.getElementById('navbar').classList.toggle('scrolled', h.scrollTop > 40);
-
-const drip = document.getElementById('drip');
-const dripTop = drip.getBoundingClientRect().top;
-if(dripTop < window.innerHeight * 0.9){ drip.classList.add('visible'); }
-
 updateActiveNav();
 });
 
@@ -83,17 +77,26 @@ document.getElementById('hamburger-btn').addEventListener('click', openMobileMen
 document.getElementById('menu-close').addEventListener('click', closeMobileMenu);
 mobileOverlay.addEventListener('click', closeMobileMenu);
 
-/* ============ Intersection Observer Reveals ============ */
-const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+/* ============ Intersection Observer Reveals (bidirectional) ============ */
+const revealEls = document.querySelectorAll(
+  '.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-pop, .reveal-rotate'
+);
 const io = new IntersectionObserver((entries) => {
-entries.forEach(entry => {
-if(entry.isIntersecting){
-entry.target.classList.add('visible');
-io.unobserve(entry.target);
-}
-});
-}, {threshold: 0.15});
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    } else {
+      entry.target.classList.remove('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 revealEls.forEach(el => io.observe(el));
+
+/* ============ Drip Divider Observer ============ */
+const dripObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => entry.target.classList.toggle('visible', entry.isIntersecting));
+}, { threshold: 0.05 });
+dripObs.observe(document.getElementById('drip'));
 
 /* ============ Overview item click -> scroll to card + highlight ============ */
 document.querySelectorAll('.overview-item').forEach(item => {

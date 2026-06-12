@@ -29,8 +29,8 @@
 </div>
 <ul class="nav-links">
 <li><a href="#products" class="nav-link" data-target="products">Cookies</a></li>
-<li><a href="#cards" class="nav-link" data-target="cards">Crinkles</a></li>
-<li><a href="#about" class="nav-link" data-target="about">Chocolates</a></li>
+<li><a href="#cards" class="nav-link" data-target="cards">Buy Now</a></li>
+<li><a href="#about" class="nav-link" data-target="about">About Us</a></li>
 </ul>
 <div style="display:flex; align-items:center; gap:1rem;">
 <button class="cart-btn" id="cart-toggle" aria-label="Open cart">
@@ -47,8 +47,8 @@
 <div class="mobile-menu" id="mobile-menu">
 <button class="menu-close" id="menu-close" aria-label="Close menu"><i data-lucide="x" style="width:24px;height:24px;"></i></button>
 <a href="#products" class="mobile-link" data-target="products">Cookies</a>
-<a href="#cards" class="mobile-link" data-target="cards">Crinkles</a>
-<a href="#about" class="mobile-link" data-target="about">Chocolates</a>
+<a href="#cards" class="mobile-link" data-target="cards">Buy Now</a>
+<a href="#about" class="mobile-link" data-target="about">About Us</a>
 </div>
 
 <!-- HERO -->
@@ -79,15 +79,32 @@
 <div class="scroll-cue"><span>Scroll</span><i data-lucide="chevron-down"></i></div>
 </section>
 
-<div class="drip-divider" id="drip"></div>
+<div class="choc-drip" id="drip">
+<svg class="choc-drip-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+  <linearGradient id="chocWave" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#7B3F1A"/>
+    <stop offset="100%" stop-color="#2E1106"/>
+  </linearGradient>
+  <linearGradient id="chocSheen" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#C8783A" stop-opacity="0.55"/>
+    <stop offset="65%"  stop-color="#C8783A" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<!-- 4 wave cycles, 85px amplitude -->
+<path fill="url(#chocWave)" d="M0,110 C90,25 270,195 360,110 C450,25 630,195 720,110 C810,25 990,195 1080,110 C1170,25 1350,195 1440,110 L1440,0 L0,0 Z"/>
+<!-- Gloss layer -->
+<path fill="url(#chocSheen)" d="M0,88 C90,30 270,146 360,88 C450,30 630,146 720,88 C810,30 990,146 1080,88 C1170,30 1350,146 1440,88 L1440,0 L0,0 Z"/>
+</svg>
+</div>
 
 <!-- PRODUCT OVERVIEW -->
 <section class="section" id="products">
-<div class="section-head reveal">
+<div class="section-head reveal-blur">
 <h2>Our Cookies</h2>
 <div class="swirls">
-<svg class="swirl" viewBox="0 0 140 30"><path d="M0,15 C30,0 50,30 70,15 C90,0 110,30 140,15" stroke="#3A2117" stroke-width="2" fill="none"/></svg>
-<svg class="swirl" viewBox="0 0 140 30"><path d="M0,15 C30,30 50,0 70,15 C90,30 110,0 140,15" stroke="#3A2117" stroke-width="2" fill="none"/></svg>
+<svg class="swirl" viewBox="0 0 140 30"><path d="M0,15 C30,0 50,30 70,15 C90,0 110,30 140,15" stroke="#7C3A5C" stroke-width="2" fill="none"/></svg>
+<svg class="swirl" viewBox="0 0 140 30"><path d="M0,15 C30,30 50,0 70,15 C90,30 110,0 140,15" stroke="#7C3A5C" stroke-width="2" fill="none"/></svg>
 </div>
 </div>
 <div class="overview-grid">
@@ -123,7 +140,7 @@
 <div class="product-grid">
 
 <!-- Red Velvet -->
-<article class="product-card reveal-left" id="card-redvelvet"
+<article class="product-card reveal-pop" id="card-redvelvet"
 data-name="Red Velvet Crinkles"
 data-img="images/Red Velvet Crinkles on plate.png">
 <div class="product-img-wrap">
@@ -148,7 +165,7 @@ data-img="images/Red Velvet Crinkles on plate.png">
 </article>
 
 <!-- Dubai Chewy -->
-<article class="product-card reveal" id="card-dubai" style="transition-delay:.1s"
+<article class="product-card reveal-blur" id="card-dubai" style="transition-delay:.1s"
 data-name="Dubai Chewy Cookie"
 data-img="images/Dubai Chewy Cookies.png">
 <div class="product-img-wrap">
@@ -173,7 +190,7 @@ data-img="images/Dubai Chewy Cookies.png">
 </article>
 
 <!-- Classic Crinkles -->
-<article class="product-card reveal-right" id="card-classic" style="transition-delay:.2s"
+<article class="product-card reveal-pop" id="card-classic" style="transition-delay:.2s"
 data-name="Classic Crinkles"
 data-img="images/Classic Crinkles on plate.png">
 <div class="product-img-wrap">
@@ -203,7 +220,7 @@ data-img="images/Classic Crinkles on plate.png">
 <!-- ABOUT -->
 <section class="section" id="about">
 <div class="about-grid">
-<img class="about-img reveal-left" src="images/G&G Logo.jpeg" alt="Logo of Gather & Glaze">
+<img class="about-img reveal-rotate" src="images/G&G Logo.jpeg" alt="Logo of Gather & Glaze">
 <div class="reveal-right">
 <h2>Gather &amp; Glaze</h2>
 <p>Freshly baked comfort in every bite. At Gather &amp; Glaze, we craft rich Dubai chewy cookies, classic crinkles, and red velvet crinkles that feel homemade yet indulgent. Made with quality ingredients and baked with care, our treats are perfect for sharing, gifting, or satisfying your sweet cravings — because every gathering deserves something warm and unforgettable.</p>
@@ -213,7 +230,7 @@ data-img="images/Classic Crinkles on plate.png">
 
 <!-- REVIEWS -->
 <section class="section reviews-section" id="reviews">
-<div class="section-head reveal">
+<div class="section-head reveal-blur">
 <h2>What Sweet Friends Say</h2>
 </div>
 <div class="reveal">
@@ -249,7 +266,7 @@ data-img="images/Classic Crinkles on plate.png">
 
 <!-- SOCIAL -->
 <section class="section social-section">
-<div class="section-head reveal">
+<div class="section-head reveal-blur">
 <h2>Visit Us On</h2>
 </div>
 <div class="social-icons reveal">
