@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gather & Glaze — Freshly Baked To Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<svg width="0" height="0">
+<clipPath id="dripclip" clipPathUnits="objectBoundingBox">
+<path d="M0,0 L1,0 L1,0.35 C0.97,0.85 0.94,0.55 0.91,0.85 C0.88,1.05 0.85,0.6 0.82,0.8 C0.79,1 0.76,0.5 0.73,0.75 C0.7,1 0.67,0.45 0.64,0.7 C0.61,0.95 0.58,0.5 0.55,0.8 C0.52,1.05 0.49,0.55 0.46,0.78 C0.43,1 0.4,0.5 0.37,0.75 C0.34,0.95 0.31,0.5 0.28,0.8 C0.25,1.05 0.22,0.55 0.19,0.78 C0.16,1 0.13,0.45 0.1,0.7 C0.07,0.95 0.04,0.5 0,0.6 Z"/>
+</clipPath>
+</svg>
+
+<div id="progress-bar"></div>
+<div id="cursor-glow"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+<div class="logo">
+<div class="cookie-emoji">🍪</div>
+<span>Gather &amp; Glaze</span>
+</div>
+<ul class="nav-links">
+<li><a href="#products" class="nav-link" data-target="products">Cookies</a></li>
+<li><a href="#cards" class="nav-link" data-target="cards">Crinkles</a></li>
+<li><a href="#about" class="nav-link" data-target="about">Chocolates</a></li>
+</ul>
+<div style="display:flex; align-items:center; gap:1rem;">
+<button class="cart-btn" id="cart-toggle" aria-label="Open cart">
+<i data-lucide="shopping-cart" style="width:20px;height:20px;"></i>
+<span class="cart-count" id="cart-count">0</span>
+</button>
+<button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+<i data-lucide="menu" style="width:26px;height:26px;"></i>
+</button>
+</div>
+</nav>
+
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+<button class="menu-close" id="menu-close" aria-label="Close menu"><i data-lucide="x" style="width:24px;height:24px;"></i></button>
+<a href="#products" class="mobile-link" data-target="products">Cookies</a>
+<a href="#cards" class="mobile-link" data-target="cards">Crinkles</a>
+<a href="#about" class="mobile-link" data-target="about">Chocolates</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-grid">
+<div>
+<div class="eyebrow">Gather and Glaze</div>
+<h1>
+<span>Freshly</span>
+<span>Baked To</span>
+<span>Order</span>
+</h1>
+<div class="hero-cta">
+<button class="btn btn-outline" id="view-cookies-btn">
+<i data-lucide="cookie" style="width:18px;height:18px;"></i> View Cookies
+</button>
+<button class="btn btn-solid" id="order-now-btn">
+<i data-lucide="sparkles" style="width:18px;height:18px;"></i> Order Now
+</button>
+</div>
+</div>
+<div class="hero-art" id="hero-art">
+<img class="img-choc" data-depth="0.25" src="images/Dubai Chewy Cookie.png" alt="Dubai chewy chocolate cookie ball">
+<img class="img-redvelvet" data-depth="0.15" src="images/Red Velvet Crinkle.png" alt="Red velvet crinkle cookie">
+<img class="img-classic" data-depth="0.35" src="images/Classic Crinkle.png" alt="Classic chocolate crinkle cookie">
+</div>
+</div>
+<div class="scroll-cue"><span>Scroll</span><i data-lucide="chevron-down"></i></div>
+</section>
+
+<div class="drip-divider" id="drip"></div>
+
+<!-- PRODUCT OVERVIEW -->
+<section class="section" id="products">
+<div class="section-head reveal">
+<h2>Our Cookies</h2>
+<div class="swirls">
+<svg class="swirl" viewBox="0 0 140 30"><path d="M0,15 C30,0 50,30 70,15 C90,0 110,30 140,15" stroke="#3A2117" stroke-width="2" fill="none"/></svg>
+<svg class="swirl" viewBox="0 0 140 30"><path d="M0,15 C30,30 50,0 70,15 C90,30 110,0 140,15" stroke="#3A2117" stroke-width="2" fill="none"/></svg>
+</div>
+</div>
+<div class="overview-grid">
+<div class="overview-item reveal-scale" data-target-card="card-redvelvet">
+<div class="overview-img-wrap">
+<img src="images/Red Velvet Crinkle.png" alt="Red Velvet Crinkles">
+<div class="overview-tooltip">Click to see details ↓</div>
+</div>
+<div class="overview-line"></div>
+<h3>Red Velvet Crinkles</h3>
+</div>
+<div class="overview-item reveal-scale" data-target-card="card-dubai" style="transition-delay:.1s">
+<div class="overview-img-wrap">
+<img src="images/Dubai Chewy Cookie.png" alt="Dubai Chewy Cookie">
+<div class="overview-tooltip">Click to see details ↓</div>
+</div>
+<div class="overview-line"></div>
+<h3>Dubai Chewy Cookie</h3>
+</div>
+<div class="overview-item reveal-scale" data-target-card="card-classic" style="transition-delay:.2s">
+<div class="overview-img-wrap">
+<img src="images/Classic Crinkle.png" alt="Classic Crinkles">
+<div class="overview-tooltip">Click to see details ↓</div>
+</div>
+<div class="overview-line"></div>
+<h3>Classic Crinkles</h3>
+</div>
+</div>
+</section>
+
+<!-- PRODUCT CARDS -->
+<section class="section products-section" id="cards">
+<div class="product-grid">
+
+<!-- Red Velvet -->
+<article class="product-card reveal-left" id="card-redvelvet"
+data-name="Red Velvet Crinkles"
+data-img="images/Red Velvet Crinkles on plate.png">
+<div class="product-img-wrap">
+<img src="images/Red Velvet Crinkles on plate.png" alt="Red Velvet Crinkles on a plate">
+</div>
+<div class="product-body">
+<h3>Red Velvet Crinkles</h3>
+<p>Vibrant red velvet crinkles with a cream cheese heart. A gorgeous cookie that tastes as good as it looks. Rich cocoa flavor meets velvety smooth texture.</p>
+<div>
+<div class="size-label">Select size</div>
+<select class="size-select" data-prices='{"Small Bucket - ₱105.00":105,"Medium Bucket - ₱185.00":185,"Large Bucket - ₱320.00":320}'>
+<option value="Small Bucket - ₱105.00">Small Bucket — ₱105.00</option>
+<option value="Medium Bucket - ₱185.00">Medium Bucket — ₱185.00</option>
+<option value="Large Bucket - ₱320.00">Large Bucket — ₱320.00</option>
+</select>
+</div>
+<div class="price-row">
+<div class="price">₱105.00</div>
+<button class="add-cart-btn"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Add to Cart</button>
+</div>
+</div>
+</article>
+
+<!-- Dubai Chewy -->
+<article class="product-card reveal" id="card-dubai" style="transition-delay:.1s"
+data-name="Dubai Chewy Cookie"
+data-img="images/Dubai Chewy Cookies.png">
+<div class="product-img-wrap">
+<img src="images/Dubai Chewy Cookies.png" alt="Dubai Chewy Cookies on a plate">
+</div>
+<div class="product-body">
+<h3>Dubai Chewy Cookie</h3>
+<p>Crispy on the outside, creamy inside. A pistachio-kataifi crunch wrapped in rich, stretchy chocolate-marshmallow dough, finished with a cocoa dust for the ultimate indulgence.</p>
+<div>
+<div class="size-label">Select size</div>
+<select class="size-select" data-prices='{"1 Piece - ₱125.00":125,"Box of 4 - ₱460.00":460,"Box of 6 - ₱670.00":670}'>
+<option value="1 Piece - ₱125.00">1 Piece — ₱125.00</option>
+<option value="Box of 4 - ₱460.00">Box of 4 — ₱460.00</option>
+<option value="Box of 6 - ₱670.00">Box of 6 — ₱670.00</option>
+</select>
+</div>
+<div class="price-row">
+<div class="price">₱125.00</div>
+<button class="add-cart-btn"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Add to Cart</button>
+</div>
+</div>
+</article>
+
+<!-- Classic Crinkles -->
+<article class="product-card reveal-right" id="card-classic" style="transition-delay:.2s"
+data-name="Classic Crinkles"
+data-img="images/Classic Crinkles on plate.png">
+<div class="product-img-wrap">
+<img src="images/Classic Crinkles on plate.png" alt="Classic Crinkles on a plate">
+</div>
+<div class="product-body">
+<h3>Classic Crinkles</h3>
+<p>Soft and pillowy classic crinkle cookies dusted in a generous coat of powdered sugar. Crispy on the outside, fudgy on the inside — the cookie that started it all.</p>
+<div>
+<div class="size-label">Select size</div>
+<select class="size-select" data-prices='{"Small Bucket - ₱90.00":90,"Medium Bucket - ₱160.00":160,"Large Bucket - ₱280.00":280}'>
+<option value="Small Bucket - ₱90.00">Small Bucket — ₱90.00</option>
+<option value="Medium Bucket - ₱160.00">Medium Bucket — ₱160.00</option>
+<option value="Large Bucket - ₱280.00">Large Bucket — ₱280.00</option>
+</select>
+</div>
+<div class="price-row">
+<div class="price">₱90.00</div>
+<button class="add-cart-btn"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Add to Cart</button>
+</div>
+</div>
+</article>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="about-grid">
+<img class="about-img reveal-left" src="images/G&G Logo.jpeg" alt="Logo of Gather & Glaze">
+<div class="reveal-right">
+<h2>Gather &amp; Glaze</h2>
+<p>Freshly baked comfort in every bite. At Gather &amp; Glaze, we craft rich Dubai chewy cookies, classic crinkles, and red velvet crinkles that feel homemade yet indulgent. Made with quality ingredients and baked with care, our treats are perfect for sharing, gifting, or satisfying your sweet cravings — because every gathering deserves something warm and unforgettable.</p>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+<div class="section-head reveal">
+<h2>What Sweet Friends Say</h2>
+</div>
+<div class="reveal">
+<div class="stars" id="preview-stars">
+<button data-star="1"><i data-lucide="star" style="width:32px;height:32px;"></i></button>
+<button data-star="2"><i data-lucide="star" style="width:32px;height:32px;"></i></button>
+<button data-star="3"><i data-lucide="star" style="width:32px;height:32px;"></i></button>
+<button data-star="4"><i data-lucide="star" style="width:32px;height:32px;"></i></button>
+<button data-star="5"><i data-lucide="star" style="width:32px;height:32px;"></i></button>
+</div>
+<button class="btn btn-solid leave-review-btn" id="leave-review-btn">
+<i data-lucide="pencil-line" style="width:18px;height:18px;"></i> Leave a Review
+</button>
+</div>
+<div class="reviews-list" id="reviews-list">
+<div class="review-card">
+<div class="stars-row">★★★★★</div>
+<h4>Maya R.</h4>
+<p>The Dubai Chewy Cookie is unreal — crispy, gooey, and the pistachio crunch is everything. Ordering again this weekend!</p>
+</div>
+<div class="review-card">
+<div class="stars-row">★★★★★</div>
+<h4>Jordan T.</h4>
+<p>Red Velvet Crinkles tasted exactly like homemade. Soft, rich, and the cream cheese center was a lovely surprise.</p>
+</div>
+<div class="review-card">
+<div class="stars-row">★★★★☆</div>
+<h4>Pia S.</h4>
+<p>Classic Crinkles brought back childhood memories. Fudgy center, perfectly powdered. My kids devoured the whole box.</p>
+</div>
+</div>
+</section>
+
+<!-- SOCIAL -->
+<section class="section social-section">
+<div class="section-head reveal">
+<h2>Visit Us On</h2>
+</div>
+<div class="social-icons reveal">
+<a class="social-icon" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook" style="width:26px;height:26px;"></i></a>
+<a class="social-icon" href="https://m.me" target="_blank" rel="noopener" aria-label="Messenger"><i data-lucide="message-circle" style="width:26px;height:26px;"></i></a>
+<a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" style="width:26px;height:26px;"></i></a>
+</div>
+</section>
+
+<footer>
+© 2026 Gather &amp; Glaze. Baked with love, glazed with care.
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+<div class="modal-box">
+<button class="modal-close" data-close-modal="order-modal"><i data-lucide="x"></i></button>
+<h3>How would you like to order?</h3>
+<div class="sub">Pick the option that works best for you.</div>
+<div class="order-options">
+<div class="order-option" data-action="scroll-products">
+<div class="icon-wrap"><i data-lucide="cookie"></i></div>
+<div><strong>Browse the menu</strong><span>See all cookies and add to your cart</span></div>
+</div>
+<div class="order-option" data-action="open-cart">
+<div class="icon-wrap"><i data-lucide="shopping-cart"></i></div>
+<div><strong>Go to my cart</strong><span>Review items and check out</span></div>
+</div>
+<div class="order-option" data-action="messenger">
+<div class="icon-wrap"><i data-lucide="message-circle"></i></div>
+<div><strong>Message us to order</strong><span>Chat with us on Messenger</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="review-modal">
+<div class="modal-box">
+<button class="modal-close" data-close-modal="review-modal"><i data-lucide="x"></i></button>
+<div id="review-form-wrap">
+<h3>Leave us a review</h3>
+<div class="sub">We'd love to hear about what you think!</div>
+<div class="form-field">
+<label>Your Rating</label>
+<div class="stars" id="modal-stars">
+<button type="button" data-star="1"><i data-lucide="star" style="width:28px;height:28px;"></i></button>
+<button type="button" data-star="2"><i data-lucide="star" style="width:28px;height:28px;"></i></button>
+<button type="button" data-star="3"><i data-lucide="star" style="width:28px;height:28px;"></i></button>
+<button type="button" data-star="4"><i data-lucide="star" style="width:28px;height:28px;"></i></button>
+<button type="button" data-star="5"><i data-lucide="star" style="width:28px;height:28px;"></i></button>
+</div>
+</div>
+<div class="form-field">
+<label>Name</label>
+<input type="text" id="review-name" placeholder="Your name">
+</div>
+<div class="form-field">
+<label>Comment</label>
+<textarea id="review-comment" rows="3" placeholder="Tell us what you loved..."></textarea>
+</div>
+<button class="btn btn-solid" style="width:100%; justify-content:center;" id="submit-review-btn">
+<i data-lucide="send" style="width:18px;height:18px;"></i> Submit Review
+</button>
+</div>
+<div class="thankyou" id="review-thankyou" style="display:none;">
+<div class="big-icon"><i data-lucide="heart" style="width:30px;height:30px;"></i></div>
+<h3>Thank you!</h3>
+<p style="margin-top:.5rem; color: rgba(58,33,23,0.7);">Your review means the world to our little bakery.</p>
+</div>
+</div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+<div class="cart-header">
+<h3>Your Cart</h3>
+<button class="modal-close" id="cart-close"><i data-lucide="x"></i></button>
+</div>
+<div class="cart-items" id="cart-items">
+<div class="empty-cart" id="empty-cart">
+<i data-lucide="cookie" style="width:48px;height:48px;"></i>
+<p style="margin-top:.8rem;">Your cart is empty.<br>Add some treats to get started!</p>
+</div>
+</div>
+<div class="cart-footer">
+<div class="cart-total-row"><span>Total</span><span id="cart-total">₱0.00</span></div>
+<button class="btn btn-solid checkout-btn" id="checkout-btn">
+<i data-lucide="credit-card" style="width:18px;height:18px;"></i> Checkout
+</button>
+</div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-modal">
+<div class="modal-box">
+<button class="modal-close" data-close-modal="checkout-modal"><i data-lucide="x"></i></button>
+<div id="checkout-form-wrap">
+<h3>Checkout</h3>
+<div class="sub">Almost there! Fill in your details to place your order.</div>
+<div class="form-field">
+<label>Full Name</label>
+<input type="text" id="checkout-name" placeholder="e.g. Maria Santos">
+</div>
+<div class="form-field">
+<label>Phone Number</label>
+<input type="tel" id="checkout-phone" placeholder="e.g. 0917 123 4567">
+</div>
+<div class="form-field">
+<label>Delivery Address</label>
+<textarea id="checkout-address" rows="2" placeholder="Where should we deliver your treats?"></textarea>
+</div>
+<div class="cart-total-row" style="margin-bottom:1rem;"><span>Total</span><span id="checkout-total">₱0.00</span></div>
+<button class="btn btn-solid" style="width:100%; justify-content:center;" id="place-order-btn">
+<i data-lucide="check-circle" style="width:18px;height:18px;"></i> Place Order
+</button>
+</div>
+<div class="thankyou" id="checkout-thankyou" style="display:none;">
+<div class="big-icon"><i data-lucide="party-popper" style="width:30px;height:30px;"></i></div>
+<h3>Order placed!</h3>
+<p style="margin-top:.5rem; color: rgba(58,33,23,0.7);">Thank you! We're already preheating the oven. You'll hear from us shortly to confirm details.</p>
+</div>
+</div>
+</div>
+
+<script>lucide.createIcons();</script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
